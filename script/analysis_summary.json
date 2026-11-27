@@ -1,0 +1,888 @@
+{
+  "audit": {
+    "raw_rows": 8950,
+    "raw_cols": 18,
+    "credit_limit_imputed_count": 1,
+    "credit_limit_impute_value_tenure6_median": 1500.0,
+    "min_payments_imputed_total": 313,
+    "min_payments_imputed_zero_balance": 74,
+    "min_payments_imputed_pos_balance": 239,
+    "median_mp_to_balance_ratio": 0.460062,
+    "ca_freq_capped_count": 8,
+    "purchase_sum_mismatch_count": 19,
+    "purchase_trx_mismatch_count": 6,
+    "cleaned_rows": 8950,
+    "cleaned_cols": 24,
+    "remaining_nulls": 0
+  },
+  "segmentation_meta": {
+    "k_selected": 5,
+    "features_used": [
+      "BALANCE",
+      "BALANCE_FREQUENCY",
+      "PURCHASES",
+      "ONEOFF_PURCHASES",
+      "INSTALLMENTS_PURCHASES",
+      "CASH_ADVANCE",
+      "PURCHASES_FREQUENCY",
+      "ONEOFF_PURCHASES_FREQUENCY",
+      "PURCHASES_INSTALLMENTS_FREQUENCY",
+      "CASH_ADVANCE_FREQUENCY",
+      "CASH_ADVANCE_TRX",
+      "PURCHASES_TRX",
+      "CREDIT_LIMIT",
+      "PAYMENTS",
+      "MINIMUM_PAYMENTS",
+      "PRC_FULL_PAYMENT",
+      "TENURE"
+    ],
+    "log1p_features": [
+      "BALANCE",
+      "PURCHASES",
+      "ONEOFF_PURCHASES",
+      "INSTALLMENTS_PURCHASES",
+      "CASH_ADVANCE",
+      "CASH_ADVANCE_TRX",
+      "PURCHASES_TRX",
+      "CREDIT_LIMIT",
+      "PAYMENTS",
+      "MINIMUM_PAYMENTS"
+    ],
+    "k_evaluation": [
+      {
+        "k": 2,
+        "inertia": 113373.09,
+        "silhouette": 0.2527,
+        "calinski_harabasz": 3060.48,
+        "davies_bouldin": 1.4984
+      },
+      {
+        "k": 3,
+        "inertia": 95375.67,
+        "silhouette": 0.2277,
+        "calinski_harabasz": 2662.95,
+        "davies_bouldin": 1.667
+      },
+      {
+        "k": 4,
+        "inertia": 85861.12,
+        "silhouette": 0.2221,
+        "calinski_harabasz": 2302.25,
+        "davies_bouldin": 1.6709
+      },
+      {
+        "k": 5,
+        "inertia": 77323.79,
+        "silhouette": 0.2239,
+        "calinski_harabasz": 2164.02,
+        "davies_bouldin": 1.5793
+      },
+      {
+        "k": 6,
+        "inertia": 70720.36,
+        "silhouette": 0.2213,
+        "calinski_harabasz": 2059.68,
+        "davies_bouldin": 1.4401
+      },
+      {
+        "k": 7,
+        "inertia": 67101.87,
+        "silhouette": 0.2237,
+        "calinski_harabasz": 1889.13,
+        "davies_bouldin": 1.3979
+      },
+      {
+        "k": 8,
+        "inertia": 63750.64,
+        "silhouette": 0.2141,
+        "calinski_harabasz": 1771.34,
+        "davies_bouldin": 1.4423
+      }
+    ],
+    "pca_2d_explained_variance_ratio": [
+      0.3379,
+      0.2263
+    ],
+    "pca_2d_total_variance": 0.5642
+  },
+  "portfolio_kpis": {
+    "total_customers": 8950,
+    "total_balance": 14002049.71,
+    "avg_balance": 1564.47,
+    "median_balance": 873.39,
+    "total_purchases": 8978683.26,
+    "avg_purchases": 1003.2,
+    "median_purchases": 361.28,
+    "total_oneoff_purchases": 5302314.47,
+    "total_installments_purchases": 3679055.42,
+    "total_cash_advance": 8760896.46,
+    "avg_cash_advance": 978.87,
+    "total_credit_limit": 40222328.13,
+    "avg_credit_limit": 4494.11,
+    "median_credit_limit": 3000.0,
+    "total_payments": 15511637.48,
+    "avg_payments": 1733.14,
+    "portfolio_weighted_utilization": 0.3481,
+    "avg_utilization_ratio": 0.3889,
+    "median_utilization_ratio": 0.3027,
+    "pct_util_over_75": 23.07,
+    "pct_cash_advance_users": 48.29,
+    "pct_zero_purchasers": 22.84,
+    "pct_never_full_pay": 65.96,
+    "pct_always_full_pay": 5.45,
+    "avg_prc_full_payment": 0.1537,
+    "avg_tenure": 11.52
+  },
+  "segment_profiles": {
+    "Segmen 1: Pembeli Aktif Bernilai Tinggi": {
+      "count": 1998,
+      "pct_customers": 22.32,
+      "share_balance_pct": 20.42,
+      "share_purchases_pct": 59.68,
+      "share_cash_advance_pct": 1.02,
+      "share_payments_pct": 32.86,
+      "share_credit_limit_pct": 30.36,
+      "means": {
+        "BALANCE": 1431.0184,
+        "PURCHASES": 2681.914,
+        "ONEOFF_PURCHASES": 1869.4783,
+        "INSTALLMENTS_PURCHASES": 812.6498,
+        "CASH_ADVANCE": 44.596,
+        "PURCHASES_FREQUENCY": 0.7919,
+        "CASH_ADVANCE_FREQUENCY": 0.0101,
+        "PURCHASES_TRX": 34.1707,
+        "CASH_ADVANCE_TRX": 0.1456,
+        "CREDIT_LIMIT": 6111.2313,
+        "PAYMENTS": 2551.1723,
+        "MINIMUM_PAYMENTS": 647.6378,
+        "PRC_FULL_PAYMENT": 0.2354,
+        "UTILIZATION_RATIO": 0.2921,
+        "TENURE": 11.8433,
+        "MONTHLY_AVG_PURCHASES": 226.6775,
+        "AVG_PURCHASE_TICKET": 110.8265
+      },
+      "medians": {
+        "BALANCE": 787.7995,
+        "PURCHASES": 1700.565,
+        "ONEOFF_PURCHASES": 1078.5,
+        "INSTALLMENTS_PURCHASES": 362.875,
+        "CASH_ADVANCE": 0.0,
+        "PURCHASES_FREQUENCY": 0.9167,
+        "CASH_ADVANCE_FREQUENCY": 0.0,
+        "PURCHASES_TRX": 24.0,
+        "CASH_ADVANCE_TRX": 0.0,
+        "CREDIT_LIMIT": 5500.0,
+        "PAYMENTS": 1578.1669,
+        "MINIMUM_PAYMENTS": 261.1398,
+        "PRC_FULL_PAYMENT": 0.0,
+        "UTILIZATION_RATIO": 0.1857,
+        "TENURE": 12.0,
+        "MONTHLY_AVG_PURCHASES": 145.4217,
+        "AVG_PURCHASE_TICKET": 69.3044
+      }
+    },
+    "Segmen 2: Hibrida Utilitas Tinggi": {
+      "count": 1370,
+      "pct_customers": 15.31,
+      "share_balance_pct": 32.2,
+      "share_purchases_pct": 21.33,
+      "share_cash_advance_pct": 41.81,
+      "share_payments_pct": 25.7,
+      "share_credit_limit_pct": 19.82,
+      "means": {
+        "BALANCE": 3291.3774,
+        "PURCHASES": 1397.8005,
+        "ONEOFF_PURCHASES": 828.7338,
+        "INSTALLMENTS_PURCHASES": 569.301,
+        "CASH_ADVANCE": 2673.64,
+        "PURCHASES_FREQUENCY": 0.6801,
+        "CASH_ADVANCE_FREQUENCY": 0.3484,
+        "PURCHASES_TRX": 22.1781,
+        "CASH_ADVANCE_TRX": 9.1445,
+        "CREDIT_LIMIT": 5817.7737,
+        "PAYMENTS": 2910.3488,
+        "MINIMUM_PAYMENTS": 1511.3898,
+        "PRC_FULL_PAYMENT": 0.0378,
+        "UTILIZATION_RATIO": 0.5988,
+        "TENURE": 11.4708,
+        "MONTHLY_AVG_PURCHASES": 122.3249,
+        "AVG_PURCHASE_TICKET": 87.5226
+      },
+      "medians": {
+        "BALANCE": 2503.8751,
+        "PURCHASES": 859.515,
+        "ONEOFF_PURCHASES": 429.585,
+        "INSTALLMENTS_PURCHASES": 277.14,
+        "CASH_ADVANCE": 1770.4086,
+        "PURCHASES_FREQUENCY": 0.75,
+        "CASH_ADVANCE_FREQUENCY": 0.3333,
+        "PURCHASES_TRX": 13.0,
+        "CASH_ADVANCE_TRX": 6.0,
+        "CREDIT_LIMIT": 5000.0,
+        "PAYMENTS": 1660.1267,
+        "MINIMUM_PAYMENTS": 964.325,
+        "PRC_FULL_PAYMENT": 0.0,
+        "UTILIZATION_RATIO": 0.613,
+        "TENURE": 12.0,
+        "MONTHLY_AVG_PURCHASES": 75.7692,
+        "AVG_PURCHASE_TICKET": 57.3
+      }
+    },
+    "Segmen 3: Dominan Tarik Tunai": {
+      "count": 2507,
+      "pct_customers": 28.01,
+      "share_balance_pct": 39.82,
+      "share_purchases_pct": 1.13,
+      "share_cash_advance_pct": 54.61,
+      "share_payments_pct": 26.09,
+      "share_credit_limit_pct": 25.27,
+      "means": {
+        "BALANCE": 2223.8743,
+        "PURCHASES": 40.4881,
+        "ONEOFF_PURCHASES": 37.8326,
+        "INSTALLMENTS_PURCHASES": 2.704,
+        "CASH_ADVANCE": 1908.2658,
+        "PURCHASES_FREQUENCY": 0.0305,
+        "CASH_ADVANCE_FREQUENCY": 0.2656,
+        "PURCHASES_TRX": 0.4364,
+        "CASH_ADVANCE_TRX": 6.1887,
+        "CREDIT_LIMIT": 4055.0344,
+        "PAYMENTS": 1614.3328,
+        "MINIMUM_PAYMENTS": 1043.2508,
+        "PRC_FULL_PAYMENT": 0.0294,
+        "UTILIZATION_RATIO": 0.6134,
+        "TENURE": 11.4256,
+        "MONTHLY_AVG_PURCHASES": 3.6434,
+        "AVG_PURCHASE_TICKET": 27.2972
+      },
+      "medians": {
+        "BALANCE": 1524.4094,
+        "PURCHASES": 0.0,
+        "ONEOFF_PURCHASES": 0.0,
+        "INSTALLMENTS_PURCHASES": 0.0,
+        "CASH_ADVANCE": 1153.9252,
+        "PURCHASES_FREQUENCY": 0.0,
+        "CASH_ADVANCE_FREQUENCY": 0.25,
+        "PURCHASES_TRX": 0.0,
+        "CASH_ADVANCE_TRX": 4.0,
+        "CREDIT_LIMIT": 3000.0,
+        "PAYMENTS": 752.3655,
+        "MINIMUM_PAYMENTS": 512.4115,
+        "PRC_FULL_PAYMENT": 0.0,
+        "UTILIZATION_RATIO": 0.6562,
+        "TENURE": 12.0,
+        "MONTHLY_AVG_PURCHASES": 0.0,
+        "AVG_PURCHASE_TICKET": 0.0
+      }
+    },
+    "Segmen 4: Pengguna Cicilan Rutin": {
+      "count": 1867,
+      "pct_customers": 20.86,
+      "share_balance_pct": 6.83,
+      "share_purchases_pct": 13.7,
+      "share_cash_advance_pct": 0.82,
+      "share_payments_pct": 9.9,
+      "share_credit_limit_pct": 13.82,
+      "means": {
+        "BALANCE": 512.5074,
+        "PURCHASES": 658.6925,
+        "ONEOFF_PURCHASES": 39.0813,
+        "INSTALLMENTS_PURCHASES": 620.5467,
+        "CASH_ADVANCE": 38.5921,
+        "PURCHASES_FREQUENCY": 0.7983,
+        "CASH_ADVANCE_FREQUENCY": 0.0099,
+        "PURCHASES_TRX": 14.647,
+        "CASH_ADVANCE_TRX": 0.1521,
+        "CREDIT_LIMIT": 2978.1093,
+        "PAYMENTS": 822.5603,
+        "MINIMUM_PAYMENTS": 773.8026,
+        "PRC_FULL_PAYMENT": 0.3023,
+        "UTILIZATION_RATIO": 0.2589,
+        "TENURE": 11.5051,
+        "MONTHLY_AVG_PURCHASES": 57.5754,
+        "AVG_PURCHASE_TICKET": 52.8851
+      },
+      "medians": {
+        "BALANCE": 127.9921,
+        "PURCHASES": 447.96,
+        "ONEOFF_PURCHASES": 0.0,
+        "INSTALLMENTS_PURCHASES": 416.73,
+        "CASH_ADVANCE": 0.0,
+        "PURCHASES_FREQUENCY": 0.9167,
+        "CASH_ADVANCE_FREQUENCY": 0.0,
+        "PURCHASES_TRX": 12.0,
+        "CASH_ADVANCE_TRX": 0.0,
+        "CREDIT_LIMIT": 2000.0,
+        "PAYMENTS": 538.3814,
+        "MINIMUM_PAYMENTS": 174.8059,
+        "PRC_FULL_PAYMENT": 0.0909,
+        "UTILIZATION_RATIO": 0.0567,
+        "TENURE": 12.0,
+        "MONTHLY_AVG_PURCHASES": 39.1575,
+        "AVG_PURCHASE_TICKET": 36.7817
+      }
+    },
+    "Segmen 5: Pemegang Kartu Pasif": {
+      "count": 1208,
+      "pct_customers": 13.5,
+      "share_balance_pct": 0.73,
+      "share_purchases_pct": 4.16,
+      "share_cash_advance_pct": 1.74,
+      "share_payments_pct": 5.44,
+      "share_credit_limit_pct": 10.73,
+      "means": {
+        "BALANCE": 84.0925,
+        "PURCHASES": 309.5612,
+        "ONEOFF_PURCHASES": 218.4772,
+        "INSTALLMENTS_PURCHASES": 91.1416,
+        "CASH_ADVANCE": 126.5173,
+        "PURCHASES_FREQUENCY": 0.2548,
+        "CASH_ADVANCE_FREQUENCY": 0.0218,
+        "PURCHASES_TRX": 3.7715,
+        "CASH_ADVANCE_TRX": 0.38,
+        "CREDIT_LIMIT": 3572.5469,
+        "PAYMENTS": 698.9776,
+        "MINIMUM_PAYMENTS": 98.8673,
+        "PRC_FULL_PAYMENT": 0.1784,
+        "UTILIZATION_RATIO": 0.0458,
+        "TENURE": 11.2401,
+        "MONTHLY_AVG_PURCHASES": 28.2729,
+        "AVG_PURCHASE_TICKET": 126.3531
+      },
+      "medians": {
+        "BALANCE": 18.9782,
+        "PURCHASES": 160.0,
+        "ONEOFF_PURCHASES": 25.25,
+        "INSTALLMENTS_PURCHASES": 0.0,
+        "CASH_ADVANCE": 0.0,
+        "PURCHASES_FREQUENCY": 0.1667,
+        "CASH_ADVANCE_FREQUENCY": 0.0,
+        "PURCHASES_TRX": 2.0,
+        "CASH_ADVANCE_TRX": 0.0,
+        "CREDIT_LIMIT": 2500.0,
+        "PAYMENTS": 277.4458,
+        "MINIMUM_PAYMENTS": 85.2437,
+        "PRC_FULL_PAYMENT": 0.0,
+        "UTILIZATION_RATIO": 0.0072,
+        "TENURE": 12.0,
+        "MONTHLY_AVG_PURCHASES": 14.1675,
+        "AVG_PURCHASE_TICKET": 49.435
+      }
+    }
+  },
+  "kruskal_wallis_by_segment": {
+    "BALANCE": {
+      "H_stat": 4553.1,
+      "p_value": 0.0
+    },
+    "PURCHASES": {
+      "H_stat": 6231.32,
+      "p_value": 0.0
+    },
+    "CASH_ADVANCE": {
+      "H_stat": 6525.64,
+      "p_value": 0.0
+    },
+    "CREDIT_LIMIT": {
+      "H_stat": 1203.49,
+      "p_value": 2.79625487427691e-259
+    },
+    "PAYMENTS": {
+      "H_stat": 2163.71,
+      "p_value": 0.0
+    },
+    "UTILIZATION_RATIO": {
+      "H_stat": 3750.97,
+      "p_value": 0.0
+    },
+    "PRC_FULL_PAYMENT": {
+      "H_stat": 1166.45,
+      "p_value": 2.9900672860501047e-251
+    },
+    "TENURE": {
+      "H_stat": 192.33,
+      "p_value": 1.6759248015391135e-40
+    }
+  },
+  "utilization_tier_breakdown": {
+    "Kritis (>75%)": {
+      "customers": 2065,
+      "avg_balance": 2865.6353,
+      "avg_cash_advance": 1154.3445,
+      "avg_purchases": 623.8545,
+      "avg_prc_full_payment": 0.0056
+    },
+    "Moderat (10-30%)": {
+      "customers": 1354,
+      "avg_balance": 950.4842,
+      "avg_cash_advance": 819.5883,
+      "avg_purchases": 1686.1712,
+      "avg_prc_full_payment": 0.1269
+    },
+    "Rendah (<10%)": {
+      "customers": 3102,
+      "avg_balance": 127.154,
+      "avg_cash_advance": 152.6334,
+      "avg_purchases": 868.524,
+      "avg_prc_full_payment": 0.3609
+    },
+    "Tinggi (30-75%)": {
+      "customers": 2429,
+      "avg_balance": 2636.1159,
+      "avg_cash_advance": 1973.645,
+      "avg_purchases": 1116.9973,
+      "avg_prc_full_payment": 0.03
+    }
+  },
+  "channel_breakdown": {
+    "Campuran": {
+      "customers": 2774,
+      "total_purchases": 6290893.31,
+      "avg_purchases": 2267.8058,
+      "avg_balance": 1805.9682,
+      "avg_prc_full_payment": 0.1879
+    },
+    "Cicilan Saja": {
+      "customers": 2260,
+      "total_purchases": 1213403.53,
+      "avg_purchases": 536.9042,
+      "avg_balance": 845.2783,
+      "avg_prc_full_payment": 0.253
+    },
+    "Non-Pembeli": {
+      "customers": 2042,
+      "total_purchases": 0.0,
+      "avg_purchases": 0.0,
+      "avg_balance": 2147.76,
+      "avg_prc_full_payment": 0.0444
+    },
+    "One-Off Saja": {
+      "customers": 1874,
+      "total_purchases": 1474386.42,
+      "avg_purchases": 786.759,
+      "avg_balance": 1438.7616,
+      "avg_prc_full_payment": 0.1024
+    }
+  },
+  "repayment_breakdown": {
+    "Pembayar Penuh Konsisten (100%)": {
+      "customers": 488,
+      "avg_balance": 189.1959,
+      "avg_utilization": 0.0405,
+      "avg_cash_advance": 85.4447,
+      "avg_purchases": 1966.4564
+    },
+    "Pembayar Penuh Sebagian": {
+      "customers": 2559,
+      "avg_balance": 672.13,
+      "avg_utilization": 0.1826,
+      "avg_cash_advance": 949.7147,
+      "avg_purchases": 1345.2597
+    },
+    "Revolver Murni (0%)": {
+      "customers": 5903,
+      "avg_balance": 2065.0079,
+      "avg_utilization": 0.5071,
+      "avg_cash_advance": 1065.3701,
+      "avg_purchases": 775.2893
+    }
+  },
+  "tenure_breakdown": {
+    "6": {
+      "customers": 204,
+      "avg_balance": 1095.8907,
+      "avg_purchases": 443.9417,
+      "avg_cash_advance": 1438.5548,
+      "avg_credit_limit": 2995.1961,
+      "avg_utilization": 0.3067
+    },
+    "7": {
+      "customers": 190,
+      "avg_balance": 1003.8004,
+      "avg_purchases": 424.5594,
+      "avg_cash_advance": 1295.6321,
+      "avg_credit_limit": 2567.6316,
+      "avg_utilization": 0.4143
+    },
+    "8": {
+      "customers": 196,
+      "avg_balance": 1127.9635,
+      "avg_purchases": 468.8589,
+      "avg_cash_advance": 1361.8584,
+      "avg_credit_limit": 2973.7245,
+      "avg_utilization": 0.3683
+    },
+    "9": {
+      "customers": 175,
+      "avg_balance": 1098.7521,
+      "avg_purchases": 540.1382,
+      "avg_cash_advance": 1470.7851,
+      "avg_credit_limit": 2977.9048,
+      "avg_utilization": 0.3443
+    },
+    "10": {
+      "customers": 236,
+      "avg_balance": 1251.9558,
+      "avg_purchases": 676.6313,
+      "avg_cash_advance": 1303.918,
+      "avg_credit_limit": 3871.6102,
+      "avg_utilization": 0.3549
+    },
+    "11": {
+      "customers": 365,
+      "avg_balance": 1641.7709,
+      "avg_purchases": 571.2224,
+      "avg_cash_advance": 1363.2521,
+      "avg_credit_limit": 4141.2329,
+      "avg_utilization": 0.436
+    },
+    "12": {
+      "customers": 7584,
+      "avg_balance": 1619.1582,
+      "avg_purchases": 1088.1924,
+      "avg_cash_advance": 908.7075,
+      "avg_credit_limit": 4693.3313,
+      "avg_utilization": 0.3908
+    }
+  },
+  "spearman_corr": {
+    "BALANCE": {
+      "BALANCE": 1.0,
+      "PURCHASES": 0.0065,
+      "ONEOFF_PURCHASES": 0.1457,
+      "INSTALLMENTS_PURCHASES": -0.09,
+      "CASH_ADVANCE": 0.5659,
+      "PURCHASES_FREQUENCY": -0.1452,
+      "CASH_ADVANCE_FREQUENCY": 0.544,
+      "CREDIT_LIMIT": 0.372,
+      "PAYMENTS": 0.4317,
+      "PRC_FULL_PAYMENT": -0.4843,
+      "UTILIZATION_RATIO": 0.8185,
+      "TENURE": 0.0658
+    },
+    "PURCHASES": {
+      "BALANCE": 0.0065,
+      "PURCHASES": 1.0,
+      "ONEOFF_PURCHASES": 0.7512,
+      "INSTALLMENTS_PURCHASES": 0.7058,
+      "CASH_ADVANCE": -0.3848,
+      "PURCHASES_FREQUENCY": 0.7946,
+      "CASH_ADVANCE_FREQUENCY": -0.3912,
+      "CREDIT_LIMIT": 0.2609,
+      "PAYMENTS": 0.3948,
+      "PRC_FULL_PAYMENT": 0.2376,
+      "UTILIZATION_RATIO": -0.1458,
+      "TENURE": 0.1327
+    },
+    "ONEOFF_PURCHASES": {
+      "BALANCE": 0.1457,
+      "PURCHASES": 0.7512,
+      "ONEOFF_PURCHASES": 1.0,
+      "INSTALLMENTS_PURCHASES": 0.2005,
+      "CASH_ADVANCE": -0.1846,
+      "PURCHASES_FREQUENCY": 0.4237,
+      "CASH_ADVANCE_FREQUENCY": -0.1794,
+      "CREDIT_LIMIT": 0.3046,
+      "PAYMENTS": 0.3633,
+      "PRC_FULL_PAYMENT": 0.0485,
+      "UTILIZATION_RATIO": -0.0227,
+      "TENURE": 0.0963
+    },
+    "INSTALLMENTS_PURCHASES": {
+      "BALANCE": -0.09,
+      "PURCHASES": 0.7058,
+      "ONEOFF_PURCHASES": 0.2005,
+      "INSTALLMENTS_PURCHASES": 1.0,
+      "CASH_ADVANCE": -0.3568,
+      "PURCHASES_FREQUENCY": 0.7865,
+      "CASH_ADVANCE_FREQUENCY": -0.3661,
+      "CREDIT_LIMIT": 0.1236,
+      "PAYMENTS": 0.2386,
+      "PRC_FULL_PAYMENT": 0.2763,
+      "UTILIZATION_RATIO": -0.1742,
+      "TENURE": 0.125
+    },
+    "CASH_ADVANCE": {
+      "BALANCE": 0.5659,
+      "PURCHASES": -0.3848,
+      "ONEOFF_PURCHASES": -0.1846,
+      "INSTALLMENTS_PURCHASES": -0.3568,
+      "CASH_ADVANCE": 1.0,
+      "PURCHASES_FREQUENCY": -0.4537,
+      "CASH_ADVANCE_FREQUENCY": 0.9408,
+      "CREDIT_LIMIT": 0.1626,
+      "PAYMENTS": 0.2573,
+      "PRC_FULL_PAYMENT": -0.2658,
+      "UTILIZATION_RATIO": 0.469,
+      "TENURE": -0.1128
+    },
+    "PURCHASES_FREQUENCY": {
+      "BALANCE": -0.1452,
+      "PURCHASES": 0.7946,
+      "ONEOFF_PURCHASES": 0.4237,
+      "INSTALLMENTS_PURCHASES": 0.7865,
+      "CASH_ADVANCE": -0.4537,
+      "PURCHASES_FREQUENCY": 1.0,
+      "CASH_ADVANCE_FREQUENCY": -0.453,
+      "CREDIT_LIMIT": 0.1042,
+      "PAYMENTS": 0.172,
+      "PRC_FULL_PAYMENT": 0.292,
+      "UTILIZATION_RATIO": -0.2168,
+      "TENURE": 0.0981
+    },
+    "CASH_ADVANCE_FREQUENCY": {
+      "BALANCE": 0.544,
+      "PURCHASES": -0.3912,
+      "ONEOFF_PURCHASES": -0.1794,
+      "INSTALLMENTS_PURCHASES": -0.3661,
+      "CASH_ADVANCE": 0.9408,
+      "PURCHASES_FREQUENCY": -0.453,
+      "CASH_ADVANCE_FREQUENCY": 1.0,
+      "CREDIT_LIMIT": 0.0884,
+      "PAYMENTS": 0.2028,
+      "PRC_FULL_PAYMENT": -0.287,
+      "UTILIZATION_RATIO": 0.5031,
+      "TENURE": -0.131
+    },
+    "CREDIT_LIMIT": {
+      "BALANCE": 0.372,
+      "PURCHASES": 0.2609,
+      "ONEOFF_PURCHASES": 0.3046,
+      "INSTALLMENTS_PURCHASES": 0.1236,
+      "CASH_ADVANCE": 0.1626,
+      "PURCHASES_FREQUENCY": 0.1042,
+      "CASH_ADVANCE_FREQUENCY": 0.0884,
+      "CREDIT_LIMIT": 1.0,
+      "PAYMENTS": 0.4495,
+      "PRC_FULL_PAYMENT": 0.0209,
+      "UTILIZATION_RATIO": -0.1535,
+      "TENURE": 0.1705
+    },
+    "PAYMENTS": {
+      "BALANCE": 0.4317,
+      "PURCHASES": 0.3948,
+      "ONEOFF_PURCHASES": 0.3633,
+      "INSTALLMENTS_PURCHASES": 0.2386,
+      "CASH_ADVANCE": 0.2573,
+      "PURCHASES_FREQUENCY": 0.172,
+      "CASH_ADVANCE_FREQUENCY": 0.2028,
+      "CREDIT_LIMIT": 0.4495,
+      "PAYMENTS": 1.0,
+      "PRC_FULL_PAYMENT": 0.1873,
+      "UTILIZATION_RATIO": 0.1854,
+      "TENURE": 0.2054
+    },
+    "PRC_FULL_PAYMENT": {
+      "BALANCE": -0.4843,
+      "PURCHASES": 0.2376,
+      "ONEOFF_PURCHASES": 0.0485,
+      "INSTALLMENTS_PURCHASES": 0.2763,
+      "CASH_ADVANCE": -0.2658,
+      "PURCHASES_FREQUENCY": 0.292,
+      "CASH_ADVANCE_FREQUENCY": -0.287,
+      "CREDIT_LIMIT": 0.0209,
+      "PAYMENTS": 0.1873,
+      "PRC_FULL_PAYMENT": 1.0,
+      "UTILIZATION_RATIO": -0.5151,
+      "TENURE": 0.0202
+    },
+    "UTILIZATION_RATIO": {
+      "BALANCE": 0.8185,
+      "PURCHASES": -0.1458,
+      "ONEOFF_PURCHASES": -0.0227,
+      "INSTALLMENTS_PURCHASES": -0.1742,
+      "CASH_ADVANCE": 0.469,
+      "PURCHASES_FREQUENCY": -0.2168,
+      "CASH_ADVANCE_FREQUENCY": 0.5031,
+      "CREDIT_LIMIT": -0.1535,
+      "PAYMENTS": 0.1854,
+      "PRC_FULL_PAYMENT": -0.5151,
+      "UTILIZATION_RATIO": 1.0,
+      "TENURE": 0.0084
+    },
+    "TENURE": {
+      "BALANCE": 0.0658,
+      "PURCHASES": 0.1327,
+      "ONEOFF_PURCHASES": 0.0963,
+      "INSTALLMENTS_PURCHASES": 0.125,
+      "CASH_ADVANCE": -0.1128,
+      "PURCHASES_FREQUENCY": 0.0981,
+      "CASH_ADVANCE_FREQUENCY": -0.131,
+      "CREDIT_LIMIT": 0.1705,
+      "PAYMENTS": 0.2054,
+      "PRC_FULL_PAYMENT": 0.0202,
+      "UTILIZATION_RATIO": 0.0084,
+      "TENURE": 1.0
+    }
+  },
+  "pearson_corr": {
+    "BALANCE": {
+      "BALANCE": 1.0,
+      "PURCHASES": 0.1813,
+      "ONEOFF_PURCHASES": 0.1643,
+      "INSTALLMENTS_PURCHASES": 0.1265,
+      "CASH_ADVANCE": 0.4967,
+      "PURCHASES_FREQUENCY": -0.0779,
+      "CASH_ADVANCE_FREQUENCY": 0.4499,
+      "CREDIT_LIMIT": 0.5313,
+      "PAYMENTS": 0.3228,
+      "PRC_FULL_PAYMENT": -0.319,
+      "UTILIZATION_RATIO": 0.5036,
+      "TENURE": 0.0727
+    },
+    "PURCHASES": {
+      "BALANCE": 0.1813,
+      "PURCHASES": 1.0,
+      "ONEOFF_PURCHASES": 0.9168,
+      "INSTALLMENTS_PURCHASES": 0.6799,
+      "CASH_ADVANCE": -0.0515,
+      "PURCHASES_FREQUENCY": 0.393,
+      "CASH_ADVANCE_FREQUENCY": -0.1203,
+      "CREDIT_LIMIT": 0.357,
+      "PAYMENTS": 0.6033,
+      "PRC_FULL_PAYMENT": 0.1804,
+      "UTILIZATION_RATIO": -0.0574,
+      "TENURE": 0.0863
+    },
+    "ONEOFF_PURCHASES": {
+      "BALANCE": 0.1643,
+      "PURCHASES": 0.9168,
+      "ONEOFF_PURCHASES": 1.0,
+      "INSTALLMENTS_PURCHASES": 0.3306,
+      "CASH_ADVANCE": -0.0313,
+      "PURCHASES_FREQUENCY": 0.2649,
+      "CASH_ADVANCE_FREQUENCY": -0.0827,
+      "CREDIT_LIMIT": 0.3197,
+      "PAYMENTS": 0.5673,
+      "PRC_FULL_PAYMENT": 0.1328,
+      "UTILIZATION_RATIO": -0.0422,
+      "TENURE": 0.0642
+    },
+    "INSTALLMENTS_PURCHASES": {
+      "BALANCE": 0.1265,
+      "PURCHASES": 0.6799,
+      "ONEOFF_PURCHASES": 0.3306,
+      "INSTALLMENTS_PURCHASES": 1.0,
+      "CASH_ADVANCE": -0.0642,
+      "PURCHASES_FREQUENCY": 0.4424,
+      "CASH_ADVANCE_FREQUENCY": -0.1325,
+      "CREDIT_LIMIT": 0.2565,
+      "PAYMENTS": 0.3841,
+      "PRC_FULL_PAYMENT": 0.1826,
+      "UTILIZATION_RATIO": -0.0583,
+      "TENURE": 0.0861
+    },
+    "CASH_ADVANCE": {
+      "BALANCE": 0.4967,
+      "PURCHASES": -0.0515,
+      "ONEOFF_PURCHASES": -0.0313,
+      "INSTALLMENTS_PURCHASES": -0.0642,
+      "CASH_ADVANCE": 1.0,
+      "PURCHASES_FREQUENCY": -0.2155,
+      "CASH_ADVANCE_FREQUENCY": 0.6302,
+      "CREDIT_LIMIT": 0.304,
+      "PAYMENTS": 0.4532,
+      "PRC_FULL_PAYMENT": -0.1529,
+      "UTILIZATION_RATIO": 0.2152,
+      "TENURE": -0.0683
+    },
+    "PURCHASES_FREQUENCY": {
+      "BALANCE": -0.0779,
+      "PURCHASES": 0.393,
+      "ONEOFF_PURCHASES": 0.2649,
+      "INSTALLMENTS_PURCHASES": 0.4424,
+      "CASH_ADVANCE": -0.2155,
+      "PURCHASES_FREQUENCY": 1.0,
+      "CASH_ADVANCE_FREQUENCY": -0.309,
+      "CREDIT_LIMIT": 0.1199,
+      "PAYMENTS": 0.1035,
+      "PRC_FULL_PAYMENT": 0.3058,
+      "UTILIZATION_RATIO": -0.2018,
+      "TENURE": 0.0615
+    },
+    "CASH_ADVANCE_FREQUENCY": {
+      "BALANCE": 0.4499,
+      "PURCHASES": -0.1203,
+      "ONEOFF_PURCHASES": -0.0827,
+      "INSTALLMENTS_PURCHASES": -0.1325,
+      "CASH_ADVANCE": 0.6302,
+      "PURCHASES_FREQUENCY": -0.309,
+      "CASH_ADVANCE_FREQUENCY": 1.0,
+      "CREDIT_LIMIT": 0.1327,
+      "PAYMENTS": 0.1842,
+      "PRC_FULL_PAYMENT": -0.2504,
+      "UTILIZATION_RATIO": 0.361,
+      "TENURE": -0.1311
+    },
+    "CREDIT_LIMIT": {
+      "BALANCE": 0.5313,
+      "PURCHASES": 0.357,
+      "ONEOFF_PURCHASES": 0.3197,
+      "INSTALLMENTS_PURCHASES": 0.2565,
+      "CASH_ADVANCE": 0.304,
+      "PURCHASES_FREQUENCY": 0.1199,
+      "CASH_ADVANCE_FREQUENCY": 0.1327,
+      "CREDIT_LIMIT": 1.0,
+      "PAYMENTS": 0.4219,
+      "PRC_FULL_PAYMENT": 0.0557,
+      "UTILIZATION_RATIO": -0.1292,
+      "TENURE": 0.1394
+    },
+    "PAYMENTS": {
+      "BALANCE": 0.3228,
+      "PURCHASES": 0.6033,
+      "ONEOFF_PURCHASES": 0.5673,
+      "INSTALLMENTS_PURCHASES": 0.3841,
+      "CASH_ADVANCE": 0.4532,
+      "PURCHASES_FREQUENCY": 0.1035,
+      "CASH_ADVANCE_FREQUENCY": 0.1842,
+      "CREDIT_LIMIT": 0.4219,
+      "PAYMENTS": 1.0,
+      "PRC_FULL_PAYMENT": 0.1121,
+      "UTILIZATION_RATIO": 0.0288,
+      "TENURE": 0.1061
+    },
+    "PRC_FULL_PAYMENT": {
+      "BALANCE": -0.319,
+      "PURCHASES": 0.1804,
+      "ONEOFF_PURCHASES": 0.1328,
+      "INSTALLMENTS_PURCHASES": 0.1826,
+      "CASH_ADVANCE": -0.1529,
+      "PURCHASES_FREQUENCY": 0.3058,
+      "CASH_ADVANCE_FREQUENCY": -0.2504,
+      "CREDIT_LIMIT": 0.0557,
+      "PAYMENTS": 0.1121,
+      "PRC_FULL_PAYMENT": 1.0,
+      "UTILIZATION_RATIO": -0.4156,
+      "TENURE": -0.0165
+    },
+    "UTILIZATION_RATIO": {
+      "BALANCE": 0.5036,
+      "PURCHASES": -0.0574,
+      "ONEOFF_PURCHASES": -0.0422,
+      "INSTALLMENTS_PURCHASES": -0.0583,
+      "CASH_ADVANCE": 0.2152,
+      "PURCHASES_FREQUENCY": -0.2018,
+      "CASH_ADVANCE_FREQUENCY": 0.361,
+      "CREDIT_LIMIT": -0.1292,
+      "PAYMENTS": 0.0288,
+      "PRC_FULL_PAYMENT": -0.4156,
+      "UTILIZATION_RATIO": 1.0,
+      "TENURE": 0.0246
+    },
+    "TENURE": {
+      "BALANCE": 0.0727,
+      "PURCHASES": 0.0863,
+      "ONEOFF_PURCHASES": 0.0642,
+      "INSTALLMENTS_PURCHASES": 0.0861,
+      "CASH_ADVANCE": -0.0683,
+      "PURCHASES_FREQUENCY": 0.0615,
+      "CASH_ADVANCE_FREQUENCY": -0.1311,
+      "CREDIT_LIMIT": 0.1394,
+      "PAYMENTS": 0.1061,
+      "PRC_FULL_PAYMENT": -0.0165,
+      "UTILIZATION_RATIO": 0.0246,
+      "TENURE": 1.0
+    }
+  }
+}
