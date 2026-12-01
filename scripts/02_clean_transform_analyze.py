@@ -3,7 +3,7 @@
 Reads raw dataset/CC GENERAL.csv (read-only), generates:
 - dataset/cc_general_cleaned.csv
 - dataset/cc_general_transformed.csv
-- script/analysis_summary.json (verified metrics for reports and validation)
+- scripts/analysis_summary.json (verified metrics for reports and validation)
 """
 
 import json

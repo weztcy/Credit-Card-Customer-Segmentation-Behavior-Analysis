@@ -50,7 +50,7 @@ The analysis is grounded in a single flat tabular account-level dataset (`CC GEN
 
 ## Analytical Workflow
 
-The project follows the standardized 10-stage Data Analytics workflow, with each stage documented in `reports/` and reconciled against the verified metrics in [analysis_summary.json](script/analysis_summary.json).
+The project follows the standardized 10-stage Data Analytics workflow, with each stage documented in `reports/` and reconciled against the verified metrics in [analysis_summary.json](scripts/analysis_summary.json).
 
 | No. | Workflow | Status | Documentation |
 | :-: | :--- | :--- | :--- |
@@ -118,7 +118,7 @@ Segmentation model selection evaluated `k = 2` through `8` using Inertia, Silhou
 | Spearman Correlation: `UTILIZATION_RATIO` vs. `PRC_FULL_PAYMENT` | $\rho = -0.5151$ | Moderate-strong negative | High credit utilization sharply reduces full-statement repayment rates |
 
 ```python
-# Verified K-Means (k=5) and Kruskal-Wallis validation from script/02_clean_transform_analyze.py
+# Verified K-Means (k=5) and Kruskal-Wallis validation from scripts/02_clean_transform_analyze.py
 X = df[features].copy()
 for c in log_cols:
     X[c] = np.log1p(X[c])
@@ -165,21 +165,21 @@ The analytical pipeline separates raw data ingestion, automated profiling, deter
 
 ```mermaid
 flowchart LR
-    A["dataset/CC GENERAL.csv (8,950 x 18)"] --> B["script/01_profile_data.py"]
-    A --> C["script/02_clean_transform_analyze.py"]
+    A["dataset/CC GENERAL.csv (8,950 x 18)"] --> B["scripts/01_profile_data.py"]
+    A --> C["scripts/02_clean_transform_analyze.py"]
     C --> D["dataset/cc_general_cleaned.csv (8,950 x 24)"]
     C --> E["dataset/cc_general_transformed.csv (8,950 x 45)"]
-    C --> F["script/analysis_summary.json"]
+    C --> F["scripts/analysis_summary.json"]
     E --> H["dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx"]
     H --> I["dashboard/exports/dashboard_excel_full-page.png (300 DPI)"]
-    H --> J["script/03_validate_outputs.py"]
+    H --> J["scripts/03_validate_outputs.py"]
     F --> J
 ```
 
-1. **Profile Raw Data:** `script/01_profile_data.py` audits missing values, duplicate IDs, frequency range violations, and arithmetic mismatches.
-2. **Clean, Transform & Cluster:** `script/02_clean_transform_analyze.py` applies contextual imputation, builds 21 behavioral and categorical features, fits `K-Means (k=5)` and 2D PCA, executes Kruskal-Wallis tests, and writes `cc_general_cleaned.csv`, `cc_general_transformed.csv`, and `script/analysis_summary.json`.
+1. **Profile Raw Data:** `scripts/01_profile_data.py` audits missing values, duplicate IDs, frequency range violations, and arithmetic mismatches.
+2. **Clean, Transform & Cluster:** `scripts/02_clean_transform_analyze.py` applies contextual imputation, builds 21 behavioral and categorical features, fits `K-Means (k=5)` and 2D PCA, executes Kruskal-Wallis tests, and writes `cc_general_cleaned.csv`, `cc_general_transformed.csv`, and `scripts/analysis_summary.json`.
 3. **Native Excel Dashboard & Export:** [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx) houses `Data_Model` (`tbl_CCData`), 4 shared-cache PivotTables on `Pivot_Analysis`, and the dark-mode `Dashboard` sheet with 4 Slicers, 6 KPI cards, 5 native charts, and conditional formatting, exported as a 300 DPI full-page PNG ([dashboard_excel_full-page.png](dashboard/exports/dashboard_excel_full-page.png)).
-4. **Automated Reconciliation:** `script/03_validate_outputs.py` opens the Excel workbook via COM, confirms zero formula errors, verifies KPI parity against `analysis_summary.json`, and tests live Slicer filtering (`Segmen 1` filter -> `N = 1,998`).
+4. **Automated Reconciliation:** `scripts/03_validate_outputs.py` opens the Excel workbook via COM, confirms zero formula errors, verifies KPI parity against `analysis_summary.json`, and tests live Slicer filtering (`Segmen 1` filter -> `N = 1,998`).
 
 ## Dashboard
 
@@ -357,12 +357,12 @@ To reproduce the complete data pipeline and verify Excel KPI reconciliation loca
    ```
 3. **Run raw dataset profiling, cleaning, feature engineering, clustering, and statistical tests:**
    ```bash
-   python script/01_profile_data.py
-   python script/02_clean_transform_analyze.py
+   python scripts/01_profile_data.py
+   python scripts/02_clean_transform_analyze.py
    ```
 4. **Run automated Excel formula, KPI reconciliation, and Slicer validation:**
    ```bash
-   python script/03_validate_outputs.py
+   python scripts/03_validate_outputs.py
    ```
 5. **Explore interactively in Microsoft Excel:** Open [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx) and use the four Slicers on the `Dashboard` sheet to dynamically filter KPIs, PivotTables, and charts.
 
