@@ -402,10 +402,6 @@
       "format": "PY"
     },
     {
-      "name": "build_excel_dashboard.py",
-      "format": "PY"
-    },
-    {
       "name": "analysis_summary.json",
       "format": "JSON"
     },

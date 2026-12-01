@@ -161,7 +161,7 @@ The table below documents the 18 core source variables in `CC GENERAL.csv` along
 
 ## Data Pipeline & ETL
 
-The analytical pipeline separates raw data ingestion, automated profiling, deterministic cleaning and clustering, native Excel workbook construction, and automated COM validation into modular scripts so every KPI across the CSVs, JSON summary, Excel dashboard, and presentation slides stays 100% synchronized.
+The analytical pipeline separates raw data ingestion, automated profiling, deterministic cleaning and clustering, native Excel dashboard delivery, and automated COM validation so every KPI across the CSVs, JSON summary, Excel dashboard, and presentation slides stays 100% synchronized.
 
 ```mermaid
 flowchart LR
@@ -170,16 +170,15 @@ flowchart LR
     C --> D["dataset/cc_general_cleaned.csv (8,950 x 24)"]
     C --> E["dataset/cc_general_transformed.csv (8,950 x 45)"]
     C --> F["script/analysis_summary.json"]
-    E --> G["dashboard/excel/build_excel_dashboard.py"]
-    G --> H["dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx"]
-    G --> I["dashboard/exports/dashboard_excel_full-page.png (300 DPI)"]
+    E --> H["dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx"]
+    H --> I["dashboard/exports/dashboard_excel_full-page.png (300 DPI)"]
     H --> J["script/03_validate_outputs.py"]
     F --> J
 ```
 
 1. **Profile Raw Data:** `script/01_profile_data.py` audits missing values, duplicate IDs, frequency range violations, and arithmetic mismatches.
 2. **Clean, Transform & Cluster:** `script/02_clean_transform_analyze.py` applies contextual imputation, builds 21 behavioral and categorical features, fits `K-Means (k=5)` and 2D PCA, executes Kruskal-Wallis tests, and writes `cc_general_cleaned.csv`, `cc_general_transformed.csv`, and `script/analysis_summary.json`.
-3. **Build & Export Native Excel Dashboard:** `dashboard/excel/build_excel_dashboard.py` populates `Data_Model` (`tbl_CCData`), constructs 4 shared-cache PivotTables on `Pivot_Analysis`, designs the dark-mode `Dashboard` sheet with 4 Slicers, 6 KPI cards, 5 native charts, and conditional formatting, and renders a 300 DPI full-page PNG via A3 Landscape PDF.
+3. **Native Excel Dashboard & Export:** [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx) houses `Data_Model` (`tbl_CCData`), 4 shared-cache PivotTables on `Pivot_Analysis`, and the dark-mode `Dashboard` sheet with 4 Slicers, 6 KPI cards, 5 native charts, and conditional formatting, exported as a 300 DPI full-page PNG ([dashboard_excel_full-page.png](dashboard/exports/dashboard_excel_full-page.png)).
 4. **Automated Reconciliation:** `script/03_validate_outputs.py` opens the Excel workbook via COM, confirms zero formula errors, verifies KPI parity against `analysis_summary.json`, and tests live Slicer filtering (`Segmen 1` filter -> `N = 1,998`).
 
 ## Dashboard
@@ -206,7 +205,6 @@ The full-page dashboard layout places four interactive Slicers along the top con
 
 **Deliverable & Access Links:**
 - **Excel Workbook Source:** [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx)
-- **Workbook Automation Builder:** [build_excel_dashboard.py](dashboard/excel/build_excel_dashboard.py)
 - **Full-Page Export Image:** [dashboard_excel_full-page.png](dashboard/exports/dashboard_excel_full-page.png)
 
 ## Data Visualizations
@@ -344,7 +342,7 @@ An executive 15-slide presentation deck synthesized in Canva translates the full
 
 ## Reproducibility & Execution
 
-To reproduce the complete data pipeline, rebuild the native Excel dashboard, and verify KPI reconciliation locally on Windows (with Microsoft Excel installed for COM automation and `03_validate_outputs.py`), follow the steps below from the repository root.
+To reproduce the complete data pipeline and verify Excel KPI reconciliation locally on Windows (with Microsoft Excel installed for COM automation and `03_validate_outputs.py`), follow the steps below from the repository root.
 
 1. **Clone the repository and navigate to the project directory:**
    ```bash
@@ -355,22 +353,18 @@ To reproduce the complete data pipeline, rebuild the native Excel dashboard, and
    ```bash
    python -m venv .venv
    .venv\Scripts\activate
-   pip install pandas numpy scipy scikit-learn pywin32 pymupdf pillow
+   pip install pandas numpy scipy scikit-learn pywin32
    ```
 3. **Run raw dataset profiling, cleaning, feature engineering, clustering, and statistical tests:**
    ```bash
    python script/01_profile_data.py
    python script/02_clean_transform_analyze.py
    ```
-4. **Rebuild the native dark-mode Excel dashboard and export the 300 DPI full-page PNG (Windows + Microsoft Excel):**
-   ```bash
-   python dashboard/excel/build_excel_dashboard.py
-   ```
-5. **Run automated Excel formula, KPI reconciliation, and Slicer validation:**
+4. **Run automated Excel formula, KPI reconciliation, and Slicer validation:**
    ```bash
    python script/03_validate_outputs.py
    ```
-6. **Explore interactively in Microsoft Excel:** Open [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx) and use the four Slicers on the `Dashboard` sheet to dynamically filter KPIs, PivotTables, and charts.
+5. **Explore interactively in Microsoft Excel:** Open [Credit_Card_Customer_Segmentation_Behavior.xlsx](dashboard/excel/Credit_Card_Customer_Segmentation_Behavior.xlsx) and use the four Slicers on the `Dashboard` sheet to dynamically filter KPIs, PivotTables, and charts.
 
 ## Contributing
 
